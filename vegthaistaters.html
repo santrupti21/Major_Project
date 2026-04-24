@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thai Veg Starters</title>
+  <link rel="stylesheet" href="vegbg.css" />
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body
+  background="images/background.jpg">
+  <nav class="navbar">
+    <a href="vegstaters.html"><button class="price-btn">⬅ Back</button></a>
+    <div class="brand"><a href="main.html">🍽 Namoora Sobagu</a></div>
+    <ul>
+      <li><a href="main.html">Home</a></li>
+      <li>
+        <a href="#">Menu ▾</a>
+        <div class="dropdown-content">
+          <a href="veg.html">Veg</a>
+          <a href="nonvegmain.html">Non-Veg</a>
+          <a href="desserts.html">Desserts</a>
+        </div>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+    <a href="orderonline.html" style="text-decoration: none;">
+  <button class="order-btn">Order Online / Reservation</button>
+</a>
+  </nav>
+
+  <!-- Cart Icon -->
+  <div class="cart-icon" onclick="viewCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartCount">0</span>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="cart-modal" id="cartModal">
+      <div class="cart-header">
+          <h2>Your Cart</h2>
+          <button class="close-cart" onclick="closeCart()">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total">
+          <h3>Total: ₹<span id="cartTotal">0</span></h3>
+          <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+      </div>
+  </div>
+
+  <h2 align="center">THAI VEG STARTERS SECTION</h2>
+
+  <table align="center">
+    <tr>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Veg Spring Rolls.jpeg" alt="Thai Veg Spring Rolls"></div>
+            <div class="card-back">Thai Veg Spring Rolls - ₹189</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Thai Veg Spring Rolls', 189, 'Veg Spring Rolls.jpeg')">Thai Veg Spring Rolls - ₹189</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Veg Satay with Peanut Sauce.jpeg" alt="Veg Satay with Peanut Sauce"></div>
+            <div class="card-back">Veg Satay with Peanut Sauce - ₹199</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Veg Satay with Peanut Sauce', 199, 'Veg Satay with Peanut Sauce.jpeg')">Veg Satay with Peanut Sauce - ₹199</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Thai Corn Fritters.jpeg" alt="Thai Corn Fritters"></div>
+            <div class="card-back">Thai Corn Fritters - ₹239</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Thai Corn Fritters', 239, 'Thai Corn Fritters.jpeg')">Thai Corn Fritters - ₹239</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Veg Dumplings.jpeg" alt="Veg Dumplings"></div>
+            <div class="card-back">Veg Dumplings - ₹229</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Veg Dumplings', 229, 'Veg Dumplings.jpeg')">Veg Dumplings - ₹229</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Spicy Peanut Salad.jpeg" alt="Spicy Peanut Salad"></div>
+            <div class="card-back">Spicy Peanut Salad - ₹209</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Spicy Peanut Salad', 209, 'Spicy Peanut Salad.jpeg')">Spicy Peanut Salad - ₹209</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Thai Curry Puffs.jpeg" alt="Thai Curry Puffs"></div>
+            <div class="card-back">Thai Curry Puffs - ₹119</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Thai Curry Puffs', 119, 'Thai Curry Puffs.jpeg')">Thai Curry Puffs - ₹119</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Tofu Satay.jpeg" alt="Tofu Satay"></div>
+            <div class="card-back">Tofu Satay - ₹259</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Tofu Satay', 259, 'Tofu Satay.jpeg')">Tofu Satay - ₹259</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Thai Veg Patties.jpeg" alt="Thai Veg Patties"></div>
+            <div class="card-back">Thai Veg Patties - ₹219</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Thai Veg Patties', 219, 'Thai Veg Patties.jpeg')">Thai Veg Patties - ₹219</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Veg Rice Paper Rolls.jpeg" alt="Veg Rice Paper Rolls"></div>
+            <div class="card-back">Veg Rice Paper Rolls - ₹299</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Veg Rice Paper Rolls', 299, 'Veg Rice Paper Rolls.jpeg')">Veg Rice Paper Rolls - ₹299</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Sweet & Spicy Veg Skewers.jpg" alt="Sweet & Spicy Veg Skewers"></div>
+            <div class="card-back">Sweet & Spicy Veg Skewers - ₹209</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Sweet & Spicy Veg Skewers', 209, 'sweet-spicy-veg-skewers.jpg')">Sweet & Spicy Veg Skewers - ₹209</button>
+      </td>
+    </tr>
+
+   
+  </table>
+
+  <script src="cart.js"></script>
+  <script>
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.classList.add('faded');
+      });
+      card.addEventListener('mouseleave', () => {
+        card.classList.remove('faded');
+      });
+    });
+  </script>
+
+</body>
+
+</html>

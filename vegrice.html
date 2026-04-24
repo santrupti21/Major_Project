@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veg Rice</title>
+  <link rel="stylesheet" href="vegbg.css" />
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body background="images/background.jpg">
+  <nav class="navbar">
+    <a href="veg.html"><button class="price-btn">⬅ Back</button></a>
+    <div class="brand"><a href="main.html">🍽 Namoora Sobagu</a></div>
+    <ul>
+      <li><a href="main.html">Home</a></li>
+      <li>
+        <a href="#">Menu ▾</a>
+        <div class="dropdown-content">
+          <a href="veg.html">Veg</a>
+          <a href="nonvegmain.html">Non-Veg</a>
+          <a href="desserts.html">Desserts</a>
+        </div>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+    <a href="orderonline.html" style="text-decoration: none;">
+      <button class="order-btn">Order Online / Reservation</button>
+  </nav>
+
+  <!-- Cart Icon -->
+  <div class="cart-icon" onclick="viewCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartCount">0</span>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="cart-modal" id="cartModal">
+      <div class="cart-header">
+          <h2>Your Cart</h2>
+          <button class="close-cart" onclick="closeCart()">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total">
+          <h3>Total: ₹<span id="cartTotal">0</span></h3>
+          <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+      </div>
+  </div>
+
+  <h2 align="center">VEG RICE SECTION</h2>
+
+  <table align="center">
+    <tr>
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Vegetable Biryani.jpeg" alt="Vegetable Biryani"></div>
+          <div class="card-back">Vegetable Biryani – ₹120</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Vegetable Biryani', 120, 'Vegetable Biryani.jpeg')">Vegetable Biryani – ₹120</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Jeera Rice.jpeg" alt="Jeera Rice"></div>
+          <div class="card-back">Jeera Rice – ₹199</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Jeera Rice', 199, 'Jeera Rice.jpeg')">Jeera Rice – ₹199</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Vegetable Pulao.jpeg" alt="Vegetable Pulao"></div>
+          <div class="card-back">Vegetable Pulao – ₹139</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Vegetable Pulao', 139, 'Vegetable Pulao.jpeg')">Vegetable Pulao – ₹139</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Curd Rice.jpeg" alt="Curd Rice"></div>
+          <div class="card-back">Curd Rice – ₹109</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Curd Rice', 109, 'Curd Rice.jpeg')">Curd Rice – ₹109</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Tomato Rice.jpeg" alt="Tomato Rice"></div>
+          <div class="card-back">Tomato Rice – ₹119</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Tomato Rice', 119, 'Tomato Rice.jpeg')">Tomato Rice – ₹119</button>
+      </td>
+    </tr>
+
+    <tr><td colspan="5"><br><br></td></tr>
+
+    <tr>
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Lemon Rice.jpeg" alt="Lemon Rice"></div>
+          <div class="card-back">Lemon Rice – ₹169</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Lemon Rice', 169, 'Lemon Rice.jpeg')">Lemon Rice – ₹169</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Coconut Rice.jpeg" alt="Coconut Rice"></div>
+          <div class="card-back">Coconut Rice – ₹129</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Coconut Rice', 129, 'Coconut Rice.jpeg')">Coconut Rice – ₹129</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Mushroom Fried Rice.jpeg" alt="Mushroom Fried Rice"></div>
+          <div class="card-back">Mushroom Fried Rice – ₹139</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Mushroom Fried Rice', 139, 'Mushroom Fried Rice.jpeg')">Mushroom Fried Rice – ₹139</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Mint Rice (Pudina Rice).jpeg" alt="Mint Rice"></div>
+          <div class="card-back">Mint Rice – ₹149</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Mint Rice', 149, 'Mint Rice (Pudina Rice).jpeg')">Mint Rice – ₹149</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Tamarind Rice (Puliyodarai).webp" alt="Tamarind Rice"></div>
+          <div class="card-back">Tamarind Rice – ₹99</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Tamarind Rice', 99, 'Tamarind Rice (Puliyodarai).webp')">Tamarind Rice – ₹99</button>
+      </td>
+    </tr>
+  </table>
+  
+  <script src="cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        updateCartIcon();
+    });
+  </script>
+</body>
+</html>

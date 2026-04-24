@@ -1,0 +1,262 @@
+/* ===== Base Body and Background ===== */
+body {
+  margin: 0;
+  padding: 20px;
+  background-image: url('veg1234.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 15px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+}
+
+.navbar .brand a {
+  color: #fff8dc;
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.brand span {
+  color: #ff9933;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar ul li {
+  position: relative;
+  margin-left: 25px;
+}
+
+.navbar ul li a {
+  color: #f1f1f1;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 12px;
+  transition: background 0.3s;
+}
+
+.navbar ul li a:hover {
+  background-color: #ff9933;
+  border-radius: 5px;
+  color: #fff;
+}
+
+/* ===== Dropdown ===== */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #222;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+  z-index: 1;
+  top: 35px;
+  min-width: 140px;
+  border-radius: 6px;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px 15px;
+  color: #fff;
+}
+
+.navbar ul li:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: #444;
+}
+
+/* ===== Order Button ===== */
+.order-btn {
+  background: #ff9933;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.order-btn:hover {
+  background: #e6821e;
+}
+
+/* ===== Section Title ===== */
+h2[align="center"] {
+  font-size: 2.5rem;
+  color: darkgreen;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+  margin-bottom: 40px;
+}
+
+/* ===== Card Container ===== */
+table[align="center"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.3),
+              0 0 15px rgba(34, 139, 34, 0.4);
+  animation: fadeIn 1.2s ease;
+}
+
+/* ===== Table Cells ===== */
+td[align="center"] {
+  background-color: rgba(245, 255, 245, 0.95);
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 3px 4px 12px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  width: 250px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+td[align="center"]:hover {
+  transform: scale(1.05);
+  box-shadow: 6px 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Card Setup with Fade Effect ===== */
+.card {
+  width: 250px;
+  height: 200px;
+  position: relative;
+  margin-bottom: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(41, 128, 185, 0.3);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  top: 0;
+  left: 0;
+  transition: opacity 0.6s ease;
+  backface-visibility: hidden;
+}
+
+/* Front image */
+.card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+  border: 4px solid #8fbc8f;
+  box-shadow: 0 4px 10px rgba(0, 100, 0, 0.3);
+  transition: opacity 0.6s ease;
+}
+
+/* Back content */
+.card-back {
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1rem;
+  text-align: center;
+  padding: 12px;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Fade effect on hover */
+.card:hover .card-front {
+  opacity: 0;
+}
+
+.card:hover .card-back {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== Price Button Style ===== */
+.price-btn {
+  display: block;
+  margin: 10px auto;
+  background-color: #006d77;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease;
+}
+
+.price-btn:hover {
+  background-color: #023e8a;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .navbar ul li {
+    width: 100%;
+    margin: 5px 0;
+  }
+
+  table[align="center"] {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  td[align="center"] {
+    width: 90%;
+  }
+}

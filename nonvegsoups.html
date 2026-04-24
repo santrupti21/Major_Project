@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Non-Veg Soups</title>
+  <link rel="stylesheet" href="nonveg.css" />
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body background="images/background.jpg">
+  <nav class="navbar">
+    <a href="nonvegmain.html"><button class="price-btn">⬅ Back</button></a>
+    <div class="brand"><a href="main.html">🍽 Namoora Sobagu</a></div>
+    <ul>
+      <li><a href="main.html">Home</a></li>
+      <li>
+        <a href="#">Menu ▾</a>
+        <div class="dropdown-content">
+          <a href="veg.html">Veg</a>
+          <a href="nonvegmain.html">Non-Veg</a>
+          <a href="desserts.html">Desserts</a>
+        </div>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+    <a href="orderonline.html" style="text-decoration: none;">
+      <button class="order-btn">Order Online / Reservation</button>
+  </nav>
+
+  <!-- Cart Modal -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+      <span class="close" onclick="closeCart()">&times;</span>
+      <h2>Your Cart <i class="fas fa-shopping-cart"></i></h2>
+      <div id="cartItems" style="max-height: calc(80vh - 200px); overflow-y: auto;"></div>
+      <div class="cart-total">
+        <strong>Total: ₹<span id="cartTotal">0</span></strong>
+      </div>
+      <button onclick="checkout()" class="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Cart Icon -->
+  <div class="cart-icon" onclick="viewCart()">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cartCount">0</span>
+  </div>
+
+  <style>
+    .cart-content {
+      max-height: 80vh;
+      overflow-y: hidden;
+    }
+    #cartItems {
+      padding-right: 10px;
+    }
+    #cartItems::-webkit-scrollbar {
+      width: 8px;
+    }
+    #cartItems::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+    #cartItems::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 4px;
+    }
+    #cartItems::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    .item-details {
+      margin-left: 15px;
+      flex-grow: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .item-name {
+      font-weight: bold;
+    }
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .quantity-controls button {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: none;
+      background: #f0f0f0;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .quantity-controls button:hover {
+      background: #e0e0e0;
+    }
+    .quantity {
+      font-weight: bold;
+      min-width: 20px;
+      text-align: center;
+    }
+    .item-price {
+      font-weight: bold;
+      color: #2c3e50;
+    }
+  </style>
+
+  <script>
+    window.addToCart = function(name, price, image) {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const existingItem = cart.find(item => item.name === name);
+      
+      if (existingItem) {
+        existingItem.quantity = (existingItem.quantity || 1) + 1;
+      } else {
+        cart.push({ name, price, image, quantity: 1 });
+      }
+      
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      
+      const btn = [...document.querySelectorAll('.price-btn')].find(b => b.innerText.includes(name));
+      if (btn) {
+        const originalText = btn.innerText;
+        btn.innerText = "Added!";
+        setTimeout(() => {
+          btn.innerText = originalText;
+        }, 1000);
+      }
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      document.getElementById('cartCount').textContent = totalItems;
+    }
+
+    function viewCart() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const cartItems = document.getElementById('cartItems');
+      cartItems.innerHTML = '';
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'cart-item';
+        const quantity = item.quantity || 1;
+        const itemTotal = item.price * quantity;
+        
+        itemDiv.innerHTML = `
+          <img src="${item.image}" alt="${item.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+          <div class="item-details">
+            <span class="item-name">${item.name}</span>
+            <div class="quantity-controls">
+              <button onclick="updateQuantity(${index}, -1)">-</button>
+              <span class="quantity">${quantity}</span>
+              <button onclick="updateQuantity(${index}, 1)">+</button>
+            </div>
+            <span class="item-price">₹${itemTotal}</span>
+          </div>
+        `;
+        cartItems.appendChild(itemDiv);
+        total += itemTotal;
+      });
+
+      document.getElementById('cartTotal').textContent = total;
+      document.getElementById('cartModal').style.display = 'block';
+    }
+
+    function updateQuantity(index, change) {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const item = cart[index];
+      const newQuantity = (item.quantity || 1) + change;
+      
+      if (newQuantity > 0) {
+        item.quantity = newQuantity;
+        localStorage.setItem('cart', JSON.stringify(cart));
+      } else {
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+      }
+      
+      viewCart();
+      updateCartCount();
+    }
+
+    function closeCart() {
+      document.getElementById('cartModal').style.display = 'none';
+    }
+
+    function checkout() {
+      alert('Thank you for your order!');
+      localStorage.removeItem('cart');
+      updateCartCount();
+      closeCart();
+    }
+
+    // Initialize cart count
+    updateCartCount();
+  </script>
+
+  <h2 align="center">NON-VEG SOUPS SECTION</h2>
+
+  <table align="center">
+    <tr>
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Classic Chicken Broth.jpeg" alt="Classic Chicken Broth"></div>
+          <div class="card-back"></div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Classic Chicken Broth', 129, 'Classic Chicken Broth.jpeg')">Classic Chicken Broth - ₹129</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Cream of Chicken Soup.jpeg" alt="Velvety Chicken Cream Soup"></div>
+          <div class="card-back"></div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Velvety Chicken Cream Soup', 139, 'Cream of Chicken Soup.jpeg')">Velvety Chicken Cream Soup - ₹139</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Mutton Shorba.jpeg" alt="Spiced Lamb Shorba"></div>
+          <div class="card-back"></div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Spiced Lamb Shorba', 159, 'Mutton Shorba.jpeg')">Spiced Lamb Shorba - ₹159</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Chicken Sweet Corn Soup.jpeg" alt="Chicken & Corn Delight"></div>
+          <div class="card-back"></div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Chicken & Corn Delight', 149, 'Chicken Sweet Corn Soup.jpeg')">Chicken & Corn Delight - ₹149</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Prawn Tom Yum Soup.jpg" alt="Thai Prawn Tom Yum"></div>
+          <div class="card-back"></div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Thai Prawn Tom Yum', 149, 'Prawn Tom Yum Soup.jpg')">Thai Prawn Tom Yum - ₹149</button>
+      </td>
+    </tr>
+
+    <tr><td colspan="5"><br><br></td></tr>
+
+    <tr>
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Hot & Sour Chicken Soup.jpeg" alt="Spicy Chicken Tang Soup"></div>
+          <div class="card-back"></div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Spicy Chicken Tang Soup', 169, 'Hot & Sour Chicken Soup.jpeg')">Spicy Chicken Tang Soup - ₹169</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Lemon Coriander Chicken Soup.webp" alt="Zesty Lemon Herb Chicken Soup"></div>
+          <div class="card-back"></div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Zesty Lemon Herb Chicken Soup', 199, 'Lemon Coriander Chicken Soup.webp')">Zesty Lemon Herb Chicken Soup - ₹199</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Seafood Soup.webp" alt="Ocean Medley Soup"></div>
+          <div class="card-back"></div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Ocean Medley Soup', 139, 'Seafood Soup.webp')">Ocean Medley Soup - ₹139</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Chicken Manchow Soup.jpeg" alt="Crunchy Chicken Manchow"></div>
+          <div class="card-back"></div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Crunchy Chicken Manchow', 149, 'Chicken Manchow Soup.jpeg')">Crunchy Chicken Manchow - ₹149</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Creamy Fish Soup.jpg" alt="Gourmet Cream Fish Soup"></div>
+          <div class="card-back"></div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Gourmet Cream Fish Soup', 199, 'Creamy Fish Soup.jpg')">Gourmet Cream Fish Soup - ₹199</button>
+      </td>
+    </tr>
+  </table>
+
+  <script src="cart.js"></script>
+  <script>
+    document.querySelectorAll("td").forEach(td => {
+      const btn = td.querySelector("button");
+      const back = td.querySelector(".card-back");
+      if (btn && back) {
+        back.innerText = btn.innerText;
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateCartIcon();
+    });
+  </script>
+</body>
+</html>

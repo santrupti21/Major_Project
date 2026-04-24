@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NON-VEG MAIN COURSE</title>
+    <link rel="stylesheet" href="nonveg.css">
+    <link rel="stylesheet" href="cart.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+</head>
+<body >
+     <nav class="navbar">
+        <a href="nonvegmain.html">
+  <button class="price-btn">⬅ Back</button>
+</a>
+    <div class="brand"><a href="main.html">🍽 Namoora Sobagu</a></div>
+    <ul>
+      <li><a href="main.html">Home</a></li>
+      <li>
+        <a href="#">Menu ▾</a>
+        <div class="dropdown-content">
+          <a href="veg.html">Veg</a>
+          <a href="nonvegmain.html">Non-Veg</a>
+          <a href="desserts.html">Desserts</a>
+        </div>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+    <button class="order-btn">Order Online / Reservation</button>
+  </nav>
+  </a>
+    <h2 align="center">NON-VEG MAIN COURSE SECTION</h2>
+   <table align="center">
+    <tr>
+        <td align="center">
+            <h3>Chicken Main Course</h3>
+            <a href="nonvegchickenmaincourse.html">
+            <img src="Chicken Main Course.jpeg" width="250" height="200" >
+            </a>
+        </td>
+         <td align="center">
+            <h3>Fish Main Course</h3>
+            <a href="nonvegfishmaincourse.html">
+            <img src="Fish Main Course.jpeg" width="250" height="200" >
+            </a>
+        </td>
+        <td align="center">
+            <h3>Mutton Main Course</h3>
+            <a href="nonvegmuttonmaincourse.html">
+            <img src="Mutton Main Course.jpeg" width="250" height="200" >
+            </a>
+        </td>
+         <td align="center">
+            <h3>Prawn Main Course</h3>
+            <a href="nonvegprawnmaincourse.html">
+            <img src="Prawn Main Course.jpeg" width="250" height="200" >
+            </a>
+        </td>
+         <td align="center">
+            <h3>Egg Main Course</h3>
+            <a href="nonvegeggmaincourse.html">
+            <img src="Egg Main Course.jpeg" width="250" height="200" >
+            </a>
+        </td>
+    </tr>
+</table>
+
+  <!-- Cart Modal -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+      <span class="close" onclick="closeCart()">&times;</span>
+      <h2>Your Cart <i class="fas fa-shopping-cart"></i></h2>
+      <div id="cartItems" style="max-height: calc(80vh - 200px); overflow-y: auto;"></div>
+      <div class="cart-total">
+        <strong>Total: ₹<span id="cartTotal">0</span></strong>
+      </div>
+      <button onclick="checkout()" class="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Cart Icon -->
+  <div class="cart-icon" onclick="viewCart()">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cartCount">0</span>
+  </div>
+
+  <style>
+    .cart-content {
+      max-height: 80vh;
+      overflow-y: hidden;
+    }
+    #cartItems {
+      padding-right: 10px;
+    }
+    #cartItems::-webkit-scrollbar {
+      width: 8px;
+    }
+    #cartItems::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+    #cartItems::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 4px;
+    }
+    #cartItems::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    .item-details {
+      margin-left: 15px;
+      flex-grow: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .item-name {
+      font-weight: bold;
+    }
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .quantity-controls button {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: none;
+      background: #f0f0f0;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .quantity-controls button:hover {
+      background: #e0e0e0;
+    }
+    .quantity {
+      font-weight: bold;
+      min-width: 20px;
+      text-align: center;
+    }
+    .item-price {
+      font-weight: bold;
+      color: #2c3e50;
+    }
+  </style>
+
+  <script src="cart.js"></script>
+  <script>
+    window.addToCart = function(name, price, image) {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const existingItem = cart.find(item => item.name === name);
+      
+      if (existingItem) {
+        existingItem.quantity = (existingItem.quantity || 1) + 1;
+      } else {
+        cart.push({ name, price, image, quantity: 1 });
+      }
+      
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      
+      const btn = [...document.querySelectorAll('.price-btn')].find(b => b.innerText.includes(name));
+      if (btn) {
+        const originalText = btn.innerText;
+        btn.innerText = "Added!";
+        setTimeout(() => {
+          btn.innerText = originalText;
+        }, 1000);
+      }
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      document.getElementById('cartCount').textContent = totalItems;
+    }
+
+    function viewCart() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const cartItems = document.getElementById('cartItems');
+      cartItems.innerHTML = '';
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'cart-item';
+        const quantity = item.quantity || 1;
+        const itemTotal = item.price * quantity;
+        
+        itemDiv.innerHTML = `
+          <img src="${item.image}" alt="${item.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+          <div class="item-details">
+            <span class="item-name">${item.name}</span>
+            <div class="quantity-controls">
+              <button onclick="updateQuantity(${index}, -1)">-</button>
+              <span class="quantity">${quantity}</span>
+              <button onclick="updateQuantity(${index}, 1)">+</button>
+            </div>
+            <span class="item-price">₹${itemTotal}</span>
+          </div>
+        `;
+        cartItems.appendChild(itemDiv);
+        total += itemTotal;
+      });
+
+      document.getElementById('cartTotal').textContent = total;
+      document.getElementById('cartModal').style.display = 'block';
+    }
+
+    function updateQuantity(index, change) {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const item = cart[index];
+      const newQuantity = (item.quantity || 1) + change;
+      
+      if (newQuantity > 0) {
+        item.quantity = newQuantity;
+        localStorage.setItem('cart', JSON.stringify(cart));
+      } else {
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+      }
+      
+      viewCart();
+      updateCartCount();
+    }
+
+    function closeCart() {
+      document.getElementById('cartModal').style.display = 'none';
+    }
+
+    function checkout() {
+      alert('Thank you for your order!');
+      localStorage.removeItem('cart');
+      updateCartCount();
+      closeCart();
+    }
+
+    // Initialize cart count
+    updateCartCount();
+  </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veg Main Course</title>
+  <link rel="stylesheet" href="vegbg.css" />
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body background="images/background.jpg">
+  <nav class="navbar">
+    <a href="veg.html"><button class="price-btn">⬅ Back</button></a>
+    <div class="brand"><a href="main.html">🍽 Namoora Sobagu</a></div>
+    <ul>
+      <li><a href="main.html">Home</a></li>
+      <li>
+        <a href="#">Menu ▾</a>
+        <div class="dropdown-content">
+          <a href="veg.html">Veg</a>
+          <a href="nonvegmain.html">Non-Veg</a>
+          <a href="desserts.html">Desserts</a>
+        </div>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+    <a href="orderonline.html" style="text-decoration: none;">
+      <button class="order-btn">Order Online / Reservation</button>
+  </nav>
+
+  <!-- Cart Icon -->
+  <div class="cart-icon" onclick="viewCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartCount">0</span>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="cart-modal" id="cartModal">
+      <div class="cart-header">
+          <h2>Your Cart</h2>
+          <button class="close-cart" onclick="closeCart()">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total">
+          <h3>Total: ₹<span id="cartTotal">0</span></h3>
+          <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+      </div>
+  </div>
+
+  <h2 align="center">VEG MAIN COURSE SECTION</h2>
+
+  <table align="center">
+    <tr>
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Paneer Butter Masala.jpeg" alt="Paneer Butter Masala"></div>
+          <div class="card-back">Paneer Butter Masala – ₹189</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Paneer Butter Masala', 189, 'Paneer Butter Masala.jpeg')">Paneer Butter Masala – ₹189</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Palak Paneer.jpeg" alt="Palak Paneer"></div>
+          <div class="card-back">Palak Paneer – ₹199</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Palak Paneer', 199, 'Palak Paneer.jpeg')">Palak Paneer – ₹199</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Chole (Chickpea Curry).jpeg" alt="Chole"></div>
+          <div class="card-back">Chole (Chickpea Curry) – ₹199</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Chole', 199, 'Chole (Chickpea Curry).jpeg')">Chole – ₹199</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Aloo Gobi (Potato & Cauliflower Curry).jpeg" alt="Aloo Gobi"></div>
+          <div class="card-back">Aloo Gobi – ₹159</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Aloo Gobi', 159, 'Aloo Gobi (Potato & Cauliflower Curry).jpeg')">Aloo Gobi – ₹159</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Bhindi Masala (Okra Fry).jpeg" alt="Bhindi Masala"></div>
+          <div class="card-back">Bhindi Masala – ₹189</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Bhindi Masala', 189, 'Bhindi Masala (Okra Fry).jpeg')">Bhindi Masala – ₹189</button>
+      </td>
+    </tr>
+
+    <tr><td colspan="5"><br><br></td></tr>
+
+    <tr>
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Baingan Bharta (Roasted Mashed Eggplant).jpeg" alt="Baingan Bharta"></div>
+          <div class="card-back">Baingan Bharta – ₹209</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Baingan Bharta', 209, 'Baingan Bharta (Roasted Mashed Eggplant).jpeg')">Baingan Bharta – ₹209</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Mix Vegetable Curry.jpeg" alt="Mix Vegetable Curry"></div>
+          <div class="card-back">Mix Vegetable Curry – ₹179</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Mix Vegetable Curry', 179, 'Mix Vegetable Curry.jpeg')">Mix Vegetable Curry – ₹179</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Kadai Paneer.jpeg" alt="Kadai Paneer"></div>
+          <div class="card-back">Kadai Paneer – ₹169</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Kadai Paneer', 169, 'Kadai Paneer.jpeg')">Kadai Paneer – ₹169</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Matar Paneer (Peas & Paneer Curry).jpeg" alt="Matar Paneer"></div>
+          <div class="card-back">Matar Paneer – ₹159</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Matar Paneer', 159, 'Matar Paneer (Peas & Paneer Curry).jpeg')">Matar Paneer – ₹159</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Rajma (Kidney Bean Curry).jpeg" alt="Rajma"></div>
+          <div class="card-back">Rajma – ₹189</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Rajma', 189, 'Rajma (Kidney Bean Curry).jpeg')">Rajma – ₹189</button>
+      </td>
+    </tr>
+  </table>
+  
+  <script src="cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        updateCartIcon();
+    });
+  </script>
+</body>
+</html>

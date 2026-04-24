@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Italian Starters</title>
+  <link rel="stylesheet" href="vegbg.css" />
+  <link rel="stylesheet" href="cart.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+</head>
+
+<body>
+  <nav class="navbar">
+    <a href="vegstaters.html"><button class="price-btn">⬅ Back</button></a>
+    <div class="brand"><a href="main.html">🍽 Namoora Sobagu</a></div>
+    <ul>
+      <li><a href="main.html">Home</a></li>
+      <li>
+        <a href="#">Menu ▾</a>
+        <div class="dropdown-content">
+          <a href="veg.html">Veg</a>
+          <a href="nonvegmain.html">Non-Veg</a>
+          <a href="desserts.html">Desserts</a>
+        </div>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+    <button class="order-btn">Order Online / Reservation</button>
+  </nav>
+
+<!-- Cart Icon -->
+<div class="cart-icon" onclick="viewCart()">
+    <i class="fas fa-shopping-cart"></i>
+    <span id="cartCount">0</span>
+</div>
+
+<!-- Cart Modal -->
+<div class="cart-modal" id="cartModal">
+    <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button class="close-cart" onclick="closeCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total">
+        <h3>Total: ₹<span id="cartTotal">0</span></h3>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+</div>
+
+  <h2 align="center">ITALIAN VEG STARTERS SECTION</h2>
+
+  <table align="center">
+    <tr>
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Bruschetta.jpg" alt="Bruschetta"></div>
+          <div class="card-back">Bruschetta - ₹190</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Bruschetta', 190, 'Bruschetta.jpg')">Bruschetta - ₹190</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Garlic Bread.jpeg" alt="Garlic Bread"></div>
+          <div class="card-back">Garlic Bread - ₹220</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Garlic Bread', 220, 'Garlic Bread.jpeg')">Garlic Bread - ₹220</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Cheesy Breadsticks.jpeg" alt="Cheesy Breadsticks"></div>
+          <div class="card-back">Cheesy Breadsticks - ₹329</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Cheesy Breadsticks', 329, 'Cheesy Breadsticks.jpeg')">Cheesy Breadsticks - ₹329</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Caprese Salad.jpeg" alt="Caprese Salad"></div>
+          <div class="card-back">Caprese Salad - ₹139</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Caprese Salad', 139, 'Caprese Salad.jpeg')">Caprese Salad - ₹139</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Mozzarella Sticks.jpeg" alt="Mozzarella Sticks"></div>
+          <div class="card-back">Mozzarella Sticks - ₹209</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Mozzarella Sticks', 209, 'Mozzarella Sticks.jpeg')">Mozzarella Sticks - ₹209</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Mini Margherita Pizza.jpeg" alt="Mini Margherita Pizza"></div>
+          <div class="card-back">Mini Margherita Pizza - ₹199</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Mini Margherita Pizza', 199, 'Mini Margherita Pizza.jpeg')">Mini Margherita Pizza - ₹199</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Veg Pasta Salad.jpeg" alt="Veg Pasta Salad"></div>
+          <div class="card-back">Veg Pasta Salad - ₹239</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Veg Pasta Salad', 239, 'Veg Pasta Salad.jpeg')">Veg Pasta Salad - ₹239</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="French Fries (Italian-style with herbs).jpeg" alt="Italian-style Fries"></div>
+          <div class="card-back">Italian-style Fries - ₹249</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Italian-style Fries', 249, 'French Fries (Italian-style with herbs).jpeg')">Italian-style Fries - ₹249</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Tomato Soup (Italian-style).jpeg" alt="Tomato Soup"></div>
+          <div class="card-back">Tomato Soup - ₹213</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Italian-style Tomato Soup', 213, 'Tomato Soup (Italian-style).jpeg')">Italian-style Tomato Soup - ₹213</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Grilled Veggies with Cheese.jpeg" alt="Grilled Veggies with Cheese"></div>
+          <div class="card-back">Grilled Veggies - ₹249</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Grilled Veggies with Cheese', 249, 'Grilled Veggies with Cheese.jpeg')">Grilled Veggies with Cheese - ₹249</button>
+      </td>
+    </tr>
+  </table>
+
+  <script>
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mouseenter', () => card.classList.add('faded'));
+      card.addEventListener('mouseleave', () => card.classList.remove('faded'));
+    });
+  </script>
+  <script src="cart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        updateCartIcon();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order & Reservation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        
+        form {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 500px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        
+        button:hover {
+            background: #45a049;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <form id="reservationForm">
+        <h2>Table Reservation</h2>
+        
+        <div class="form-group">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="date">Date:</label>
+            <input type="date" id="date" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="time">Time:</label>
+            <input type="time" id="time" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="guests">Number of Guests:</label>
+            <select id="guests" required>
+                <option value="">Select...</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6+ Guests</option>
+            </select>
+        </div>
+        
+        <button type="submit">Make Reservation</button>
+    </form>
+
+    <form id="deliveryForm">
+        <h2>Delivery Order</h2>
+        
+        <div class="form-group">
+            <label for="del-name">Full Name:</label>
+            <input type="text" id="del-name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="del-phone">Phone:</label>
+            <input type="tel" id="del-phone" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="address">Delivery Address:</label>
+            <textarea id="address" rows="3" required></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="payment">Payment Method:</label>
+            <select id="payment" required>
+                <option value="">Select...</option>
+                <option value="cash">Cash on Delivery</option>
+                <option value="card">Credit/Debit Card</option>
+                <option value="upi">UPI</option>
+            </select>
+        </div>
+        
+        <button type="submit">Place Order</button>
+    </form>
+
+    <script>
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Reservation submitted!');
+            this.reset();
+        });
+
+        document.getElementById('deliveryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Order placed!');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

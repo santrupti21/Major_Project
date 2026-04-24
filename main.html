@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Page</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="brand"><a href="main.html">🍽 Namoora Sobagu</a></div>
+    <ul>
+      <li><a href="main.html">Home</a></li>
+      <li>
+        <a href="#">Menu ▾</a>
+        <div class="dropdown-content">
+          <a href="veg.html">Veg</a>
+          <a href="nonvegmain.html">Non-Veg</a>
+          <a href="desserts.html">Desserts</a>
+        </div>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+    <a href="orderonline.html" style="text-decoration: none;">
+      <button class="order-btn">Order Online / Reservation</button>
+    </a>
+  </nav>
+  <br>
+    <p align="center"><img src="logos.jpeg" width="150" height="150"></p>
+
+    <h1 align="center"><b>Namoora Sobagu</b></h1>
+
+    <table align="center">
+        <tr>
+            <td align="center">
+                <h3>VEG</h3>
+                <a href="veg.html">
+                    <img src="veg1.jpg" width="250" height="200">
+                </a>
+            </td>
+            <td align="center">
+                <h3>NON-VEG</h3>
+                <a href="nonvegmain.html">
+                    <img src="Non-Veg.jpeg" width="250" height="200">
+                </a>
+            </td>
+        </tr>
+    </table>
+
+    <div align="center">
+        <h3>DESSERTS</h3>
+        <a href="desserts.html">
+            <img src="dessert.jpeg" width="250" height="200">
+        </a>
+    </div>
+
+    <section class="chef-section">
+    <h2>Meet Our Chefs</h2>
+    <div class="chefs">
+        <div class="chef-card">
+            <img src="chef1.jpeg" alt="Chef 1">
+            <h4>Chef Anitha</h4>
+            <p>Specialist in Veg Cuisine</p>
+        </div>
+        <div class="chef-card">
+            <img src="chef2.jpeg" alt="Chef 2">
+            <h4>Chef Karthik</h4>
+            <p>Grill & Tandoori Expert</p>
+        </div>
+        <div class="chef-card">
+            <img src="chef3.jpeg" alt="Chef 3">
+            <h4>Chef Sana</h4>
+            <p>Dessert Artist</p>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>© 2025 Namoora Sobagu. All rights reserved.</p>
+            <div style="margin-top: 1rem;">
+                <a href="privacy.html">Privacy Policy</a> |
+                <a href="terms.html">Terms of Service</a> |
+                <a href="contactus.html">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+            width: 100%;
+            position: relative;
+            bottom: 0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content a {
+            color: #e67e22;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-content a:hover {
+            color: #f39c12;
+        }
+    </style>
+</body>
+</html>

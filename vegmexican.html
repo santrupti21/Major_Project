@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mexican Starters</title>
+  <link rel="stylesheet" href="vegbg.css">
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body background="images/background.jpg">
+  <nav class="navbar">
+    <a href="vegstaters.html"><button class="price-btn">⬅ Back</button></a>
+    <div class="brand"><a href="main.html">🍽 Namoora Sobagu</a></div>
+    <ul>
+      <li><a href="main.html">Home</a></li>
+      <li>
+        <a href="#">Menu ▾</a>
+        <div class="dropdown-content">
+          <a href="veg.html">Veg</a>
+          <a href="nonvegmain.html">Non-Veg</a>
+          <a href="desserts.html">Desserts</a>
+        </div>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+    <a href="orderonline.html" style="text-decoration: none;">
+  <button class="order-btn">Order Online / Reservation</button>
+</a>
+  </nav>
+
+  <!-- Cart Icon -->
+  <div class="cart-icon" onclick="viewCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartCount">0</span>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="cart-modal" id="cartModal">
+      <div class="cart-header">
+          <h2>Your Cart</h2>
+          <button class="close-cart" onclick="closeCart()">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total">
+          <h3>Total: ₹<span id="cartTotal">0</span></h3>
+          <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+      </div>
+  </div>
+
+  <h2 align="center">MEXICAN VEG STARTERS SECTION</h2>
+
+  <table align="center">
+    <tr>
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Nachos with Cheese.jpeg" alt="Nachos with Cheese"></div>
+          <div class="card-back">Nachos with Cheese – ₹349</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Nachos with Cheese', 349, 'Nachos with Cheese.jpeg')">Nachos with Cheese - ₹349</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Mexican Tacos (Veg).jpeg" alt="Mexican Tacos (Veg)"></div>
+          <div class="card-back">Mexican Tacos (Veg) – ₹120</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Mexican Tacos (Veg)', 120, 'Mexican Tacos (Veg).jpeg')">Mexican Tacos (Veg) - ₹120</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Cheesy Quesadillas.jpeg" alt="Cheesy Quesadillas"></div>
+          <div class="card-back">Cheesy Quesadillas – ₹229</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Cheesy Quesadillas', 229, 'Cheesy Quesadillas.jpeg')">Cheesy Quesadillas - ₹229</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Guacamole with Chips.jpeg" alt="Guacamole with Chips"></div>
+          <div class="card-back">Guacamole with Chips – ₹199</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Guacamole with Chips', 199, 'Guacamole with Chips.jpeg')">Guacamole with Chips - ₹199</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Stuffed Jalapeños.jpeg" alt="Stuffed Jalapeños"></div>
+          <div class="card-back">Stuffed Jalapeños – ₹289</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Stuffed Jalapeños', 289, 'Stuffed Jalapeños.jpeg')">Stuffed Jalapeños - ₹289</button>
+      </td>
+    </tr>
+
+    <tr><td colspan="5" style="height:18px;"></td></tr>
+
+    <tr>
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Veg Burrito Bites.jpeg" alt="Veg Burrito Bites"></div>
+          <div class="card-back">Veg Burrito Bites – ₹129</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Veg Burrito Bites', 129, 'Veg Burrito Bites.jpeg')">Veg Burrito Bites - ₹129</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Mexican Bean Dip with Nachos.jpeg" alt="Bean Dip with Nachos"></div>
+          <div class="card-back">Bean Dip with Nachos – ₹199</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Bean Dip with Nachos', 199, 'Mexican Bean Dip with Nachos.jpeg')">Bean Dip with Nachos - ₹199</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Chilli Paneer (Indian-style).jpeg" alt="Mini Enchiladas (Veg)"></div>
+          <div class="card-back">Mini Enchiladas (Veg) – ₹129</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Mini Enchiladas (Veg)', 129, 'Mini Enchiladas (Veg).jpeg')">Mini Enchiladas (Veg) - ₹129</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Spicy Mexican Potato Skins.jpeg" alt="Spicy Potato Skins"></div>
+          <div class="card-back">Spicy Potato Skins – ₹109</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Spicy Potato Skins', 109, 'Spicy Mexican Potato Skins.jpeg')">Spicy Potato Skins - ₹109</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Mexican Corn Salad.jpeg" alt="Mexican Corn Salad"></div>
+          <div class="card-back">Mexican Corn Salad – ₹209</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Mexican Corn Salad', 209, 'Mexican Corn Salad.jpeg')">Mexican Corn Salad - ₹209</button>
+      </td>
+    </tr>
+  </table>
+
+  <script src="cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        updateCartIcon();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order & Reservation - Namoora Sobagu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('background1234.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .nav-bar {
+            background: #333;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.75);
+            padding: 15px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+        }
+
+        .navbar .brand a {
+            color: #fff8dc;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #ff9933;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar ul li {
+            position: relative;
+            margin-left: 25px;
+        }
+
+        .navbar ul li a {
+            color: #f1f1f1;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            transition: background 0.3s;
+        }
+
+        .navbar ul li a:hover {
+            background-color: #ff9933;
+            border-radius: 5px;
+            color: #fff;
+        }
+
+        /* ===== Dropdown ===== */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #222;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+            z-index: 1;
+            top: 35px;
+            min-width: 140px;
+            border-radius: 6px;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 10px 15px;
+            color: #fff;
+        }
+
+        .navbar ul li:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #444;
+        }
+
+        /* ===== Order Button ===== */
+        .order-btn {
+            background: #ff9933;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .order-btn:hover {
+            background: #e6821e;
+        }
+
+        .price-btn {
+            background-color: #ff9933;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .price-btn:hover {
+            background-color: #e6821e;
+        }
+
+        /* Arrow indicator for dropdown */
+        .navbar a[href="#"]:after {
+            content: "▾";
+            margin-left: 5px;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .navbar li:hover a[href="#"]:after {
+            transform: rotate(180deg);
+        }
+
+        .main-content {
+            margin-top: 100px;
+            padding: 2rem;
+            position: static;
+        }
+
+        .timing-info {
+            text-align: center;
+            margin: 0 auto 3rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.8) url('background12.jpg');
+            background-blend-mode: overlay;
+            background-size: cover;
+            color: white;
+            border-radius: 15px;
+            max-width: 800px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .timing-info h2 {
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            color: #ff9933;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .timing-info p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .order-section {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .reservation-form, .delivery-form {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            margin: 20px;
+            position: static;
+            width: 100%;
+            max-width: 500px;
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+        }
+
+        .reservation-form:hover, .delivery-form:hover {
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            border-color: rgba(255, 153, 51, 0.3);
+        }
+
+        .form-title {
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .form-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #e67e22;
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 1em;
+            padding-right: 30px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #999;
+            opacity: 1;
+        }
+
+        /* Simple focus styles */
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff9933;
+            box-shadow: 0 0 0 2px rgba(255, 153, 51, 0.1);
+        }
+
+        /* Simple hover styles */
+        input:hover,
+        select:hover,
+        textarea:hover {
+            border-color: #ff9933;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #ff9933, #ff7e33);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: 0.5s;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(45deg, #ff7e33, #ff6b33);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.4);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Animations */
+        @keyframes loading {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .success-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2ecc71;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: slideIn 0.5s ease forwards;
+            z-index: 1001;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+            width: 100%;
+            position: relative;
+            bottom: 0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content a {
+            color: #e67e22;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-content a:hover {
+            color: #f39c12;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .order-section {
+                padding: 1rem;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .order-section {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .reservation-form, .delivery-form {
+                width: 100%;
+                max-width: 600px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px;
+            }
+
+            .navbar ul {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+                margin-top: 15px;
+            }
+
+            .navbar ul li {
+                width: 100%;
+                margin: 5px 0;
+            }
+
+            .navbar .order-btn {
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .dropdown-content {
+                position: static;
+                width: 100%;
+                margin-top: 5px;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.95);
+            }
+
+            .timing-info {
+                margin: 1rem;
+                padding: 1rem;
+            }
+
+            .form-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="nonvegmain.html">
+            <button class="price-btn">⬅ Back</button>
+        </a>
+        <div class="brand"><a href="main.html">🍽 Namoora Sobagu</a></div>
+        <ul>
+            <li><a href="main.html">Home</a></li>
+            <li>
+                <a href="#">Menu ▾</a>
+                <div class="dropdown-content">
+                    <a href="veg.html">Veg</a>
+                    <a href="nonvegmain.html">Non-Veg</a>
+                    <a href="desserts.html">Desserts</a>
+                </div>
+            </li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contactus.html">Contact</a></li>
+        </ul>
+        <a href="orderonline.html" style="text-decoration: none;">
+            <button class="order-btn">Order Online / Reservation</button>
+        </a>
+    </nav>
+
+    <div class="container">
+
+    <div class="main-content">
+        <div class="timing-info">
+            <h2><i class="far fa-clock"></i> Restaurant Hours</h2>
+            <p>Lunch: 11:30 AM - 3:30 PM | Dinner: 6:30 PM - 11:00 PM</p>
+            <p style="font-size: 0.9rem; margin-top: 10px; color: #f39c12;">
+                <i class="fas fa-info-circle"></i> Last orders accepted 30 minutes before closing
+            </p>
+        </div>
+
+        <section class="order-section">
+            <!-- Table Reservation Form -->
+            <div class="reservation-form">
+                <h2 class="form-title"><i class="fas fa-chair"></i> Table Reservation</h2>
+                <form id="reservationForm" onsubmit="return handleReservation(event)">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="date"><i class="fas fa-calendar"></i> Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time"><i class="fas fa-clock"></i> Time</label>
+                        <input type="time" id="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests"><i class="fas fa-users"></i> Number of Guests</label>
+                        <select id="guests" required>
+                            <option value="">Select number of guests</option>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6+">6+ Guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="special-requests"><i class="fas fa-comment"></i> Special Requests</label>
+                        <textarea id="special-requests" rows="3" placeholder="Any special requests or preferences?"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-check-circle"></i> Reserve Table
+                    </button>
+                </form>
+            </div>
+
+            <!-- Delivery Order Form -->
+            <div class="delivery-form">
+                <h2 class="form-title"><i class="fas fa-motorcycle"></i> Delivery Order</h2>
+                <form id="deliveryForm" onsubmit="return handleDelivery(event)">
+                    <div class="form-group">
+                        <label for="del-name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="del-name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="del-phone"><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" id="del-phone" required placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="address"><i class="fas fa-map-marker-alt"></i> Delivery Address</label>
+                        <textarea id="address" rows="3" required placeholder="Enter your complete delivery address"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="del-time"><i class="fas fa-clock"></i> Preferred Delivery Time</label>
+                        <input type="time" id="del-time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="payment"><i class="fas fa-credit-card"></i> Payment Method</label>
+                        <select id="payment" required>
+                            <option value="">Select payment method</option>
+                            <option value="cash">Cash on Delivery</option>
+                            <option value="card">Credit/Debit Card</option>
+                            <option value="upi">UPI</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="del-instructions"><i class="fas fa-info-circle"></i> Delivery Instructions</label>
+                        <textarea id="del-instructions" rows="2" placeholder="Any specific delivery instructions?"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Place Order
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Form validation
+        function validatePhoneNumber(phone) {
+            const phoneRegex = /^[0-9]{10}$/;
+            return phoneRegex.test(phone);
+        }
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function showError(input, message) {
+            const formGroup = input.parentElement;
+            const existingError = formGroup.querySelector('.error-message');
+            
+            if (!existingError) {
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'error-message';
+                errorDiv.style.color = '#e74c3c';
+                errorDiv.style.fontSize = '0.85rem';
+                errorDiv.style.marginTop = '5px';
+                errorDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+                formGroup.appendChild(errorDiv);
+                
+                input.style.borderColor = '#e74c3c';
+                input.style.backgroundColor = 'rgba(231, 76, 60, 0.1)';
+            }
+        }
+
+        function removeError(input) {
+            const formGroup = input.parentElement;
+            const existingError = formGroup.querySelector('.error-message');
+            if (existingError) {
+                formGroup.removeChild(existingError);
+                input.style.borderColor = '#ddd';
+                input.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
+            }
+        }
+
+        function showSuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-message';
+            successDiv.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <div style="margin-left: 10px;">
+                    <div style="font-weight: bold;">${message}</div>
+                    <div style="font-size: 0.9em; margin-top: 5px;">We'll process your request shortly.</div>
+                </div>
+            `;
+            successDiv.style.display = 'flex';
+            successDiv.style.alignItems = 'center';
+            document.body.appendChild(successDiv);
+
+            setTimeout(() => {
+                successDiv.style.animation = 'slideIn 0.5s ease reverse';
+                setTimeout(() => {
+                    document.body.removeChild(successDiv);
+                }, 500);
+            }, 3000);
+        }
+
+        function handleReservation(event) {
+            event.preventDefault();
+            const form = event.target;
+            
+            // Clear previous errors
+            form.querySelectorAll('.error-message').forEach(error => error.remove());
+            
+            let isValid = true;
+            
+            // Validate phone
+            const phone = form.querySelector('#phone').value;
+            if (!validatePhoneNumber(phone)) {
+                showError(form.querySelector('#phone'), 'Please enter a valid 10-digit phone number');
+                isValid = false;
+            }
+            
+            // Validate email
+            const email = form.querySelector('#email').value;
+            if (!validateEmail(email)) {
+                showError(form.querySelector('#email'), 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Validate date and time
+            const date = new Date(form.querySelector('#date').value);
+            const time = form.querySelector('#time').value;
+            const [hours, minutes] = time.split(':').map(Number);
+            const selectedDateTime = new Date(date.setHours(hours, minutes));
+            const now = new Date();
+            
+            if (selectedDateTime < now) {
+                showError(form.querySelector('#date'), 'Please select a future date and time');
+                isValid = false;
+            }
+
+            if (isValid) {
+                showSuccessMessage('Thank you for your reservation!');
+                form.reset();
+            }
+        }
+
+        function handleDelivery(event) {
+            event.preventDefault();
+            const form = event.target;
+            
+            // Clear previous errors
+            form.querySelectorAll('.error-message').forEach(error => error.remove());
+            
+            let isValid = true;
+            
+            // Validate phone
+            const phone = form.querySelector('#del-phone').value;
+            if (!validatePhoneNumber(phone)) {
+                showError(form.querySelector('#del-phone'), 'Please enter a valid 10-digit phone number');
+                isValid = false;
+            }
+            
+            // Validate address
+            const address = form.querySelector('#address').value;
+            if (address.length < 10) {
+                showError(form.querySelector('#address'), 'Please enter a complete delivery address');
+                isValid = false;
+            }
+
+            if (isValid) {
+                showSuccessMessage('Thank you for your order!');
+                form.reset();
+            }
+        }
+
+        // Set min date to today for reservation
+        const dateInput = document.getElementById('date');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+        }
+    </script>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>© 2025 Namoora Sobagu. All rights reserved.</p>
+            <div style="margin-top: 1rem;">
+                <a href="#reservationForm"><i class="fas fa-chair"></i> Table Reservation</a> |
+                <a href="#deliveryForm"><i class="fas fa-motorcycle"></i> Place Order</a> |
+                <a href="privacy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a> |
+                <a href="terms.html"><i class="fas fa-file-contract"></i> Terms of Service</a> |
+                <a href="contactus.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

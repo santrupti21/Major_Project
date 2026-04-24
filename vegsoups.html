@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veg Soups</title>
+  <link rel="stylesheet" href="vegbg.css">
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <a href="veg.html"><button class="price-btn">⬅ Back</button></a>
+    <div class="brand"><a href="main.html">🍽 Namoora Sobagu</a></div>
+    <ul>
+      <li><a href="main.html">Home</a></li>
+      <li>
+        <a href="#">Menu ▾</a>
+        <div class="dropdown-content">
+          <a href="veg.html">Veg</a>
+          <a href="nonvegmain.html">Non-Veg</a>
+          <a href="desserts.html">Desserts</a>
+        </div>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+   <a href="orderonline.html" style="text-decoration: none;">
+  <button class="order-btn">Order Online / Reservation</button>
+</a>
+  </nav>
+
+  <!-- Cart Icon -->
+  <div class="cart-icon" onclick="viewCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartCount">0</span>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="cart-modal" id="cartModal">
+      <div class="cart-header">
+          <h2>Your Cart</h2>
+          <button class="close-cart" onclick="closeCart()">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total">
+          <h3>Total: ₹<span id="cartTotal">0</span></h3>
+          <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+      </div>
+  </div>
+
+  <h2 align="center">VEG SOUPS SECTION</h2>
+
+  <table align="center">
+    <tr>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Roasted Bell Pepper & Tomato Soup.jpeg" alt="Roasted Bell Pepper & Tomato Soup"></div>
+            <div class="card-back">Roasted Bell Pepper & Tomato Soup - ₹89</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Roasted Bell Pepper & Tomato Soup', 89, 'Roasted Bell Pepper & Tomato Soup.jpeg')">Roasted Bell Pepper & Tomato Soup - ₹89</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Broccoli Almond Soup.jpeg" alt="Broccoli Almond Soup"></div>
+            <div class="card-back">Broccoli Almond Soup - ₹99</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Broccoli Almond Soup', 99, 'Broccoli Almond Soup.jpeg')">Broccoli Almond Soup - ₹99</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Sweet Corn & Coconut Milk Soup.jpeg" alt="Sweet Corn & Coconut Milk Soup"></div>
+            <div class="card-back">Sweet Corn & Coconut Milk Soup - ₹99</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Sweet Corn & Coconut Milk Soup', 99, 'Sweet Corn & Coconut Milk Soup.jpeg')">Sweet Corn & Coconut Milk Soup - ₹99</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Garlic Spinach Soup.jpeg" alt="Garlic Spinach Soup"></div>
+            <div class="card-back">Garlic Spinach Soup - ₹109</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Garlic Spinach Soup', 109, 'Garlic Spinach Soup.jpeg')">Garlic Spinach Soup - ₹109</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="sweet soup.jpeg" alt="Sweet Potato & Carrot Soup"></div>
+            <div class="card-back">Sweet Potato & Carrot Soup - ₹119</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Sweet Potato & Carrot Soup', 119, 'sweet soup.jpeg')">Sweet Potato & Carrot Soup - ₹119</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Creamy Mushroom & Thyme Soup.jpeg" alt="Creamy Mushroom & Thyme Soup"></div>
+            <div class="card-back">Creamy Mushroom & Thyme Soup - ₹69</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Creamy Mushroom & Thyme Soup', 69, 'Creamy Mushroom & Thyme Soup.jpeg')">Creamy Mushroom & Thyme Soup - ₹69</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Thai-Inspired Pumpkin Soup.jpeg" alt="Thai-Inspired Pumpkin Soup"></div>
+            <div class="card-back">Thai-Inspired Pumpkin Soup - ₹129</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Thai-Inspired Pumpkin Soup', 129, 'Thai-Inspired Pumpkin Soup.jpeg')">Thai-Inspired Pumpkin Soup - ₹129</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="French Onion Soup (Veg Version).jpeg" alt="French Onion Soup (Veg Version)"></div>
+            <div class="card-back">French Onion Soup - ₹139</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('French Onion Soup', 139, 'French Onion Soup (Veg Version).jpeg')">French Onion Soup - ₹139</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Mixed Bean & Veggie Soup.jpeg" alt="Mixed Bean & Veggie Soup"></div>
+            <div class="card-back">Mixed Bean & Veggie Soup - ₹149</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Mixed Bean & Veggie Soup', 149, 'Mixed Bean & Veggie Soup.jpeg')">Mixed Bean & Veggie Soup - ₹149</button>
+      </td>
+      <td>
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front"><img src="Tomato Beetroot Soup.jpeg" alt="Tomato Beetroot Soup"></div>
+            <div class="card-back">Tomato Beetroot Soup - ₹99</div>
+          </div>
+        </div>
+        <button class="price-btn" onclick="addToCart('Tomato Beetroot Soup', 99, 'Tomato Beetroot Soup.jpeg')">Tomato Beetroot Soup - ₹99</button>
+      </td>
+    </tr>
+  </table>
+
+  <script src="cart.js"></script>
+  <script>
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.classList.add('faded');
+      });
+      card.addEventListener('mouseleave', () => {
+        card.classList.remove('faded');
+      });
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+        updateCartIcon();
+    });
+  </script>
+
+</body>
+</html>

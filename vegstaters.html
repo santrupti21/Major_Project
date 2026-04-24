@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Starters</title>
+    <link rel="stylesheet" href="vegbg.css" />
+    <link rel="stylesheet" href="cart.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <body>
+    <nav class="navbar">
+        <a href="veg.html">
+  <button class="price-btn">⬅ Back</button>
+</a>
+    <div class="brand"><a href="main.html">🍽 Namoora Sobagu</a></div>
+   <ul>
+      <li><a href="main.html">Home</a></li>
+      <li>
+        <a href="#">Menu ▾</a>
+        <div class="dropdown-content">
+          <a href="veg.html">Veg</a>
+          <a href="nonvegmain.html">Non-Veg</a>
+          <a href="desserts.html">Desserts</a>
+        </div>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+    <a href="orderonline.html" style="text-decoration: none;">
+  <button class="order-btn">Order Online / Reservation</button>
+</a>
+  </nav>
+
+    <!-- Cart Icon -->
+    <div class="cart-icon" onclick="viewCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartCount">0</span>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" onclick="closeCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+        </div>
+        <div class="cart-total">
+            <h3>Total: ₹<span id="cartTotal">0</span></h3>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+   <h2 align="center">VEG STATERS SECTION</h2>
+    <table align="center">
+        <tr>
+            <td align="center">
+                <h3>Chinese Vegetarian</h3>
+                <a href="vegChinese_Vegetarian.html">
+                    <img src="Chinese Vegetarian Starters.jpeg" width="250" height="200" />
+                </a>
+            </td>
+            <td align="center">
+                <h3> Italian Vegetarian</h3>
+                <a href="vegItalianstarters.html">
+                    <img src="Italian Vegetarian Starters.jpeg" width="250" height="200" />
+                </a>
+            </td>
+            <td align="center">
+                <h3>Mexican Vegetarian</h3>
+                <a href="vegmexican.html">
+                    <img src="Mexican Vegetarian Starters.jpg" width="250" height="200" />
+                </a>
+            </td>
+            <td align="center">
+                <h3>Mediterranean Vegetarian</h3>
+                <a href="vegthaistaters.html">
+                    <img src="Mediterranean Vegetarian Starters.jpg" width="250" height="200" />
+                </a>
+            </td>
+            <td align="center">
+                <h3>Indian Street Food & Chaat </h3>
+                <a href="vegIndianstarters.html">
+                    <img src="panipuri.jpg" width="250" height="200" />
+                </a>
+            </td>
+        </tr>
+    </table>
+    <script src="cart.js"></script>
+    <script>
+        // Initialize cart count when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartIcon();
+        });
+    </script>
+</body>
+</html>

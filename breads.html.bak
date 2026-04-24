@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="plain parta.jpeg" alt="Plain Paratha" /></div>
+          <div class="card-back">Plain Paratha – ₹35</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Plain Paratha', 35, 'plain parta.jpeg')">Add to Cart - ₹35</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Stuffed Kulcha.jpeg" alt="Stuffed Kulcha" /></div>
+          <div class="card-back">Stuffed Kulcha – ₹60</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Stuffed Kulcha', 60, 'Stuffed Kulcha.jpeg')">Add to Cart - ₹60</button>Cart('Butter Naan', 40, 'Butter Naan.jpeg')">Add to Cart - ₹40</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Tandoori Roti.jpeg" alt="Tandoori Roti" /></div>
+          <div class="card-back">Tandoori Roti – ₹30</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Tandoori Roti', 30, 'Tandoori Roti.jpeg')">Add to Cart - ₹30</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Garlic Naan.jpeg" alt="Garlic Naan" /></div>
+          <div class="card-back">Garlic Naan – ₹50</div>
+        </div></div>
+        <button class="price-btn" onclick="addToCart('Garlic Naan', 50, 'Garlic Naan.jpeg')">Add to Cart - ₹50</button>eta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breads</title>
+  <link rel="stylesheet" href="vegbg.css" />
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body background="images/background.jpg">
+  <nav class="navbar">
+    <a href="veg.html"><button class="price-btn">⬅ Back</button></a>
+    <div class="brand"><a href="main.html">🍽 Namoora Sobagu</a></div>
+    <ul>
+      <li><a href="main.html">Home</a></li>
+      <li>
+        <a href="#">Menu ▾</a>
+        <div class="dropdown-content">
+          <a href="veg.html">Veg</a>
+          <a href="nonvegmain.html">Non-Veg</a>
+          <a href="desserts.html">Desserts</a>
+        </div>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+    <button class="order-btn">Order Online / Reservation</button>
+  </nav>
+
+  <!-- Cart Icon -->
+  <div class="cart-icon" onclick="viewCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartCount">0</span>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="cart-modal" id="cartModal">
+      <div class="cart-header">
+          <h2>Your Cart</h2>
+          <button class="close-cart" onclick="closeCart()">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total">
+          <h3>Total: ₹<span id="cartTotal">0</span></h3>
+          <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+      </div>
+  </div>
+
+  <h2 align="center">BREADS SECTION</h2>
+
+  <table align="center">
+    <tr>
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Butter Naan.jpeg" alt="Butter Naan" /></div>
+          <div class="card-back">Butter Naan – ₹40</div>
+        </div></div>
+        <button class="price-btn" onclick="alert('You selected Butter Naan – ₹40')">Butter Naan – ₹40</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Tandoori Roti.jpeg" alt="Tandoori Roti" /></div>
+          <div class="card-back">Tandoori Roti – ₹30</div>
+        </div></div>
+        <button class="price-btn" onclick="alert('You selected Tandoori Roti – ₹30')">Tandoori Roti – ₹30</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Garlic Naan.jpeg" alt="Garlic Naan" /></div>
+          <div class="card-back">Garlic Naan – ₹50</div>
+        </div></div>
+        <button class="price-btn" onclick="alert('You selected Garlic Naan – ₹50')">Garlic Naan – ₹50</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="plain parta.jpeg" alt="Plain Paratha" /></div>
+          <div class="card-back">Plain Paratha – ₹35</div>
+        </div></div>
+        <button class="price-btn" onclick="alert('You selected Plain Paratha – ₹35')">Plain Paratha – ₹35</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Stuffed Kulcha.jpeg" alt="Stuffed Kulcha" /></div>
+          <div class="card-back">Stuffed Kulcha – ₹60</div>
+        </div></div>
+        <button class="price-btn" onclick="alert('You selected Stuffed Kulcha – ₹60')">Stuffed Kulcha – ₹60</button>
+      </td>
+    </tr>
+
+    <tr><td colspan="5"><br><br></td></tr>
+
+    <tr>
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Laccha Paratha.jpeg" alt="Laccha Paratha" /></div>
+          <div class="card-back">Laccha Paratha – ₹45</div>
+        </div></div>
+        <button class="price-btn" onclick="alert('You selected Laccha Paratha – ₹45')">Laccha Paratha – ₹45</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Roomali Roti.jpeg" alt="Roomali Roti" /></div>
+          <div class="card-back">Roomali Roti – ₹25</div>
+        </div></div>
+        <button class="price-btn" onclick="alert('You selected Roomali Roti – ₹25')">Roomali Roti – ₹25</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Cheese Naan.jpeg" alt="Cheese Naan" /></div>
+          <div class="card-back">Cheese Naan – ₹70</div>
+        </div></div>
+        <button class="price-btn" onclick="alert('You selected Cheese Naan – ₹70')">Cheese Naan – ₹70</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Poori.jpeg" alt="Poori" /></div>
+          <div class="card-back">Poori – ₹30</div>
+        </div></div>
+        <button class="price-btn" onclick="alert('You selected Poori – ₹30')">Poori – ₹30</button>
+      </td>
+
+      <td>
+        <div class="card"><div class="card-inner">
+          <div class="card-front"><img src="Makki Roti.jpeg" alt="Makki Roti" /></div>
+          <div class="card-back">Makki Roti – ₹35</div>
+        </div></div>
+        <button class="price-btn" onclick="alert('You selected Makki Roti – ₹35')">Makki Roti – ₹35</button>
+      </td>
+    </tr>
+  </table>
+  
+  <script src="cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        updateCartIcon();
+    });
+  </script>
+</body>
+</html>
